@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Outline-Globus. Bewusst nur drei Striche und kräftige Strichstärke:
+       im Browser-Tab wird das Symbol auf 16 px heruntergerechnet, ein feineres
+       Gitter würde dort zu einem grauen Fleck verlaufen. -->
+  <g fill="none" stroke="#5c636d" stroke-width="5.5" stroke-linecap="round">
+    <circle cx="32" cy="32" r="25"/>
+    <line x1="7" y1="32" x2="57" y2="32"/>
+    <ellipse cx="32" cy="32" rx="11.5" ry="25"/>
+  </g>
+</svg>

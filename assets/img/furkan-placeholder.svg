@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Platzhalter Porträt">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8edf7"/>
+      <stop offset="1" stop-color="#d3ddef"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#g)"/>
+  <circle cx="160" cy="128" r="46" fill="#b6c4de"/>
+  <path d="M64 268c0-53 43-84 96-84s96 31 96 84z" fill="#b6c4de"/>
+  <text x="160" y="300" fill="#7d8ba6" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="15" font-weight="600" letter-spacing="3" text-anchor="middle">FOTO FOLGT</text>
+</svg>

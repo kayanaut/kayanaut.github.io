@@ -1,0 +1,590 @@
+/* ==========================================================================
+   Furkan Kaya — kayanaut.github.io
+   Aufbau: Variablen · Grundlagen · Navigation · Hero · Intro · Kenntnisse ·
+           Einträge · Publikationen · Zertifikate · Footer · Responsive
+   ========================================================================== */
+
+:root {
+  --text: #17191d;
+  --muted: #5c636d;
+  --accent: #2f5ecf;
+  --accent-dark: #24499f;
+  --accent-soft: #eaf0fd;
+  --bg: #eef0f3;
+  --card: #ffffff;
+  --border: #dde1e7;
+  --nav-height: 72px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.65;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Anker nicht unter der Navigationsleiste verstecken */
+section[id],
+footer[id] {
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 0 0 6px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ================================ NAVIGATION ============================= */
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--nav-height);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(238, 240, 243, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav .left a {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+
+.site-nav .left a:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.site-nav .right {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.site-nav .right a {
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-nav .right a:hover {
+  color: #fff;
+  background-color: var(--text);
+  text-decoration: none;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.hamburger .bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 5px 0;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.hamburger.open .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ================================== HERO ================================= */
+
+/* Drei Ebenen: Abdunkelung · Foto · Verlauf als Rückfallebene.
+   Fehlt assets/img/hero.jpg, bleibt der Verlauf sichtbar — nichts wirkt kaputt. */
+.hero {
+  position: relative;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 0 24px;
+  background-image:
+    linear-gradient(rgba(13, 20, 38, 0.55), rgba(13, 20, 38, 0.55)),
+    url('assets/img/hero.jpg'),
+    linear-gradient(135deg, #1e2b4d 0%, #2f5ecf 100%);
+  background-size: cover;
+  /* 72% statt Mitte: hebt Horizont und Abendrot in den sichtbaren Streifen.
+     Bei einem anderen Hero-Foto ist das die eine Zahl, die man anpasst. */
+  background-position: center 72%;
+  background-repeat: no-repeat;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  font-weight: 300;
+  opacity: 0.95;
+}
+
+/* ================================= LAYOUT ================================ */
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+section > h2 {
+  font-size: 1.6rem;
+  margin-bottom: 28px;
+  letter-spacing: -0.3px;
+}
+
+section > h2::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: 10px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* ================================= INTRO ================================= */
+
+.intro-section {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  padding-top: 48px;
+}
+
+/* Ebenen wie beim Hero: fehlt furkan.jpg, erscheint der Platzhalter darunter. */
+.headshot {
+  flex: 0 0 232px;
+  width: 232px;
+  height: 232px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-image:
+    url('assets/img/furkan.jpg'),
+    url('assets/img/furkan-placeholder.svg');
+  background-size: cover;
+  /* 80% statt Mitte: zentriert das Gesicht im quadratischen Feld und
+     schneidet die Decke oben weg. Bei einem anderen Porträt anpassen. */
+  background-position: center 80%;
+  background-repeat: no-repeat;
+  box-shadow: 0 6px 20px rgba(23, 25, 29, 0.09);
+}
+
+.intro-section .text {
+  flex: 1;
+  min-width: 0;
+}
+
+.intro-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.intro-section p {
+  margin-bottom: 14px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* Nur Symbole, keine Beschriftung. Der zugängliche Name steckt im aria-label
+   des <a>, der Hinweis für Sehende im title (Tooltip beim Überfahren). */
+.links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.links a img {
+  width: 20px;
+  height: 20px;
+}
+
+.links a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(47, 94, 207, 0.14);
+}
+
+/* =============================== KENNTNISSE ============================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 9px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chip img {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  /* Das MATLAB-Logo ist nicht quadratisch (1,12:1) — ohne 'contain' würde es
+     in das 17x17-Feld gequetscht. */
+  object-fit: contain;
+}
+
+/* ================================ EINTRÄGE =============================== */
+
+.entry {
+  display: flex;
+  gap: 22px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.entry:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.entry .details {
+  flex: 0 0 72px;
+}
+
+/* Einheitliche Kachel: jedes Logo belegt exakt dieselbe Fläche von 72 x 72 px.
+   'contain' plus Innenabstand hält dabei die Proportionen jeder Marke erhalten —
+   die Kachel ist überall gleich groß, das Logo darin wird nicht verzerrt. */
+.entry .details img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  padding: 7px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.entry > .text {
+  flex: 1;
+  min-width: 0;
+  /* Zentriert den Text nur dann, wenn er niedriger ist als die 72-px-Logokachel
+     (z. B. Einträge ohne sub-header oder Aufzählung). Bei allen längeren Einträgen
+     bestimmt der Text selbst die Zeilenhöhe — dort bleibt die Ausrichtung unverändert. */
+  align-self: center;
+}
+
+.entry .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.entry .header h3 {
+  font-size: 1.08rem;
+}
+
+.entry .header h5 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.entry .sub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.entry .sub-header h4 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.entry .sub-header h6 {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.entry ul {
+  margin: 12px 0 0 20px;
+}
+
+.entry li {
+  margin-bottom: 7px;
+}
+
+.entry li:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================== PUBLIKATIONEN ============================ */
+
+.publications {
+  margin-left: 22px;
+}
+
+.publications li {
+  margin-bottom: 18px;
+  padding-left: 6px;
+}
+
+.publications li:last-child {
+  margin-bottom: 0;
+}
+
+.publications li::marker {
+  color: var(--muted);
+}
+
+/* DOI zurücknehmen, damit das Zitat selbst im Vordergrund steht */
+.publications a[href*="doi.org"] {
+  font-size: 0.88rem;
+  word-break: break-word;
+}
+
+/* =============================== ZERTIFIKATE ============================= */
+
+.certificates {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.certificates li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.certificates .issuer {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ================================= FOOTER ================================ */
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px 56px;
+  text-align: center;
+}
+
+footer h2 {
+  font-size: 1.35rem;
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  margin-bottom: 26px;
+}
+
+.copyright {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* =============================== RESPONSIVE ============================== */
+
+@media (max-width: 960px) {
+  .hamburger {
+    display: block;
+  }
+
+  .site-nav .right {
+    display: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 20px rgba(23, 25, 29, 0.12);
+  }
+
+  .site-nav .right.active {
+    display: flex;
+  }
+
+  .site-nav .right a {
+    padding: 12px 14px;
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 260px;
+  }
+
+  .intro-section {
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+    gap: 26px;
+  }
+
+  .headshot {
+    flex-basis: auto;
+    width: 190px;
+    height: 190px;
+  }
+
+  .entry {
+    gap: 16px;
+  }
+
+  .entry .details {
+    flex: 0 0 56px;
+  }
+
+  .entry .details img {
+    width: 56px;
+    height: 56px;
+    padding: 5px;
+    border-radius: 10px;
+  }
+
+  section {
+    padding: 40px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .entry {
+    flex-direction: column;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
