@@ -5,14 +5,14 @@
    ========================================================================== */
 
 :root {
-  --text: #17191d;
-  --muted: #5c636d;
-  --accent: #2f5ecf;
-  --accent-dark: #24499f;
-  --accent-soft: #eaf0fd;
-  --bg: #eef0f3;
+  --text: #1f1b18;
+  --muted: #6f675f;
+  --accent: #b4532a;
+  --accent-dark: #8f3f1e;
+  --accent-soft: #f7ebe4;
+  --bg: #faf8f5;
   --card: #ffffff;
-  --border: #dde1e7;
+  --border: #ece5dd;
   --nav-height: 72px;
 }
 
@@ -79,7 +79,7 @@ footer[id] {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(238, 240, 243, 0.92);
+  background: rgba(250, 248, 245, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -114,6 +114,17 @@ footer[id] {
   color: #fff;
   background-color: var(--text);
   text-decoration: none;
+}
+
+/* Sprachumschalter: als umrandete Pille abgesetzt, damit er als Bedienelement
+   und nicht als weiterer Menüpunkt gelesen wird. Padding, Radius und Hover
+   erbt er von '.site-nav .right a'. */
+.lang-switch {
+  margin-left: 6px;
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.4px;
 }
 
 /* Hamburger */
@@ -162,9 +173,9 @@ footer[id] {
   color: #fff;
   padding: 0 24px;
   background-image:
-    linear-gradient(rgba(13, 20, 38, 0.55), rgba(13, 20, 38, 0.55)),
+    linear-gradient(rgba(38, 26, 20, 0.55), rgba(38, 26, 20, 0.55)),
     url('assets/img/hero.jpg'),
-    linear-gradient(135deg, #1e2b4d 0%, #2f5ecf 100%);
+    linear-gradient(135deg, #3a241a 0%, #b4532a 100%);
   background-size: cover;
   /* 72% statt Mitte: hebt Horizont und Abendrot in den sichtbaren Streifen.
      Bei einem anderen Hero-Foto ist das die eine Zahl, die man anpasst. */
@@ -217,33 +228,7 @@ section > h2::after {
 /* ================================= INTRO ================================= */
 
 .intro-section {
-  display: flex;
-  gap: 40px;
-  align-items: flex-start;
   padding-top: 48px;
-}
-
-/* Ebenen wie beim Hero: fehlt furkan.jpg, erscheint der Platzhalter darunter. */
-.headshot {
-  flex: 0 0 232px;
-  width: 232px;
-  height: 232px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background-image:
-    url('assets/img/furkan.jpg'),
-    url('assets/img/furkan-placeholder.svg');
-  background-size: cover;
-  /* 80% statt Mitte: zentriert das Gesicht im quadratischen Feld und
-     schneidet die Decke oben weg. Bei einem anderen Porträt anpassen. */
-  background-position: center 80%;
-  background-repeat: no-repeat;
-  box-shadow: 0 6px 20px rgba(23, 25, 29, 0.09);
-}
-
-.intro-section .text {
-  flex: 1;
-  min-width: 0;
 }
 
 .intro-section h2 {
@@ -251,8 +236,11 @@ section > h2::after {
   margin-bottom: 16px;
 }
 
+/* Ohne Porträt steht der Text allein in der 1080-px-Spalte. Ein Maß von 68
+   Zeichen hält die Zeilenlänge lesbar, statt sie über die volle Breite zu ziehen. */
 .intro-section p {
   margin-bottom: 14px;
+  max-width: 68ch;
 }
 
 .links {
@@ -285,7 +273,7 @@ section > h2::after {
   border-color: var(--accent);
   background: var(--accent-soft);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(47, 94, 207, 0.14);
+  box-shadow: 0 4px 12px rgba(180, 83, 42, 0.14);
 }
 
 /* =============================== KENNTNISSE ============================== */
@@ -521,7 +509,7 @@ footer h2 {
     padding: 8px;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 8px 20px rgba(23, 25, 29, 0.12);
+    box-shadow: 0 8px 20px rgba(31, 27, 24, 0.12);
   }
 
   .site-nav .right.active {
@@ -537,19 +525,6 @@ footer h2 {
 @media (max-width: 768px) {
   .hero {
     height: 260px;
-  }
-
-  .intro-section {
-    flex-direction: column;
-    align-items: center;
-    text-align: left;
-    gap: 26px;
-  }
-
-  .headshot {
-    flex-basis: auto;
-    width: 190px;
-    height: 190px;
   }
 
   .entry {
